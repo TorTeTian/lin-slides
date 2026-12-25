@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lin Slides · 科研报告幻灯片"
+  short_description: "中文统一使用微软雅黑，按科研报告风格自动制作整套幻灯片或分块协作"
+  default_prompt: "用 $lin-slides 制作科研报告，中文使用微软雅黑，按我的材料和目标选择自动制作或分块协作。"
