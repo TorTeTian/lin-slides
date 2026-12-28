@@ -73,7 +73,7 @@ def validate_emphasis(em, fields, values):
             or text.find(phrase) != text.rfind(phrase)):
         raise ValueError("emphasis.phrase 必须在指定字段中精确出现一次且不能跨行")
     if "color" in em and em["color"] not in ("red", "blue"):
-        raise ValueError("强调色只能是 red（北大红）或 blue（正蓝）。沿用原色时省略 color")
+        raise ValueError("强调色只能是 red（北大红）或 blue（正蓝）。使用纯黑时省略 color")
     if "bold" in em and not isinstance(em["bold"], bool):
         raise ValueError("emphasis.bold 应为 true 或 false")
     if "size_pt" in em:
@@ -95,9 +95,10 @@ def write_run(paragraph, text, active=None):
             style.set("b", "1" if active["bold"] else "0")
         if "size_pt" in active:
             style.set("sz", str(round(active["size_pt"] * 100)))
-        if "color" in active:
-            solid = ET.SubElement(style, A + "solidFill")
-            ET.SubElement(solid, A + "srgbClr", val=ACCENTS[active["color"]])
+    # Use an explicit black default even when a pasted text run acquires another theme.
+    color = ACCENTS[active["color"]] if active and "color" in active else "000000"
+    solid = ET.SubElement(style, A + "solidFill")
+    ET.SubElement(solid, A + "srgbClr", val=color)
     ET.SubElement(style, A + "ea", typeface="Microsoft YaHei")
     ET.SubElement(run, A + "t").text = text
 
