@@ -1,4 +1,4 @@
 interface:
   display_name: "Lin Slides · 科研报告幻灯片"
-  short_description: "白底黑字，红蓝只作强调或标注，支持自动制作或分块协作"
-  default_prompt: "用 $lin-slides 制作科研报告，中文使用微软雅黑，除强调与标注外一律用纯黑。按我的材料和目标选择自动制作或分块协作。"
+  short_description: "保留模板配色，常规文字用纯黑微软雅黑，支持自动制作或分块协作"
+  default_prompt: "用 $lin-slides 制作科研报告，中文使用微软雅黑，保留模板配色，除强调和标注外文字统一用纯黑。按我的需求自动制作或分块协作。"
